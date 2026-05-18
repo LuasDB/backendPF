@@ -23,9 +23,10 @@ const storage = multer.diskStorage({
     cb(null, uploadPath);
   },
   filename: (req, file, cb) => {
-    
-    const ext = path.extname(file.originalname);
-    const base = path.basename(file.originalname, ext);
+    // Multer receives filenames decoded as Latin-1; re-encode to recover original UTF-8
+    const originalName = Buffer.from(file.originalname, 'latin1').toString('utf8');
+    const ext = path.extname(originalName);
+    const base = path.basename(originalName, ext);
     cb(null, `${base}${ext}`);
   },
 });
@@ -44,7 +45,7 @@ app.post('/api/upload', (req, res) => {
     }
 
     const uploaded = req.files.map((f) => ({
-      originalName: f.originalname,
+      originalName: Buffer.from(f.originalname, 'latin1').toString('utf8'),
       savedAs: f.filename,
       year: req.body.year,
       size: f.size,
