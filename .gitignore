@@ -1,0 +1,19 @@
+# Dependencies
+backend/node_modules/
+frontend/node_modules/
+
+# Uploads (archivos subidos al servidor)
+backend/uploads/
+
+# Vite build
+frontend/dist/
+
+# Environment variables
+frontend/.env
+frontend/.env.local
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
